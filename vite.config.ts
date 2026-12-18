@@ -16,8 +16,12 @@ export default defineConfig({
         theme_color: '#0b1020',
         icons: [],
       },
-      workbox: { globPatterns: ['**/*.{js,css,html,svg}'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg}'],
+        navigateFallbackDenylist: [/^\/moon(?:\/|$)/],
+      },
     }),
   ],
+  build: { rollupOptions: { input: ['index.html', 'moon/index.html'] } },
   test: { environment: 'node' },
 });
